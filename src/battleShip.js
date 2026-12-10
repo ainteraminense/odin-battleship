@@ -10,6 +10,8 @@ export class BattleShip {
       ENEMY: "enemy",
     });
     this.turn = this.turns.PLAYER;
+    this.coordinatesPlayedByEnemy = [];
+    this.coordinatesPlayedByPlayer = [];
   }
   initiateGame() {
     const carrier = new Ship(5, "carrier");
@@ -84,10 +86,38 @@ export class BattleShip {
       this.turn === this.turns.PLAYER ? this.turns.ENEMY : this.turns.PLAYER;
   }
 
-  enemyAttack() {
-    const condirnateX = Math.floor(Math.random() * 10);
-    const condirnateY = Math.floor(Math.random() * 10);
-    console.log(`Enemy is attacking at X:${condirnateX} and Y:${condirnateY}`);
-    this.playerBoard.receiveAttack(condirnateX, condirnateY);
+  checkCoordinatesBeforeAttack() {
+    let coordinateX = Math.floor(Math.random() * 10);
+    let coordinateY = Math.floor(Math.random() * 10);
+    // change this function. Maybe use filter instead of foreach loop or even recursion
+    if (this.coordinatesPlayedByEnemy.length !== 0) {
+      let coordinatesUsed;
+      coordinatesUsed =
+        this.coordinatesPlayedByEnemy.filter(
+          (coordinates) =>
+            coordinates.coordinateX === coordinateX &&
+            coordinates.coordinateY === coordinateY,
+        ).length > 0;
+      if (!coordinatesUsed) {
+        this.enemyAttack(coordinateX, coordinateY);
+      } else {
+        this.checkCoordinatesBeforeAttack();
+      }
+    } else {
+      this.enemyAttack(coordinateX, coordinateY);
+    }
+  }
+
+  enemyAttack(coordinateX, coordinateY) {
+    let isPlayerHit;
+    console.log(`Enemy is attacking at X:${coordinateX} and Y:${coordinateY}`);
+    isPlayerHit = this.playerBoard.receiveAttack(coordinateX, coordinateY);
+    this.coordinatesPlayedByEnemy.push({
+      coordinateX: coordinateX,
+      coordinateY: coordinateY,
+    });
+    if (isPlayerHit) {
+      return { coordinateX: coordinateX, coordinateY: coordinateY };
+    }
   }
 }

@@ -13,7 +13,7 @@ function createGrid(playerUI, humanPlayer) {
     for (let j = 0; j < GRID_SIZE; j++) {
       const cell = document.createElement("div");
       cell.classList.add(`cell`);
-
+      cell.id = `cell${i}${j}`;
       if (humanPlayer) {
         let cellData = game.playerBoard.gameboard[i][j];
         if (
@@ -29,7 +29,14 @@ function createGrid(playerUI, humanPlayer) {
           console.log(cellData);
           game.takeTurn();
           console.log(`The game is taking turns. Now is ${game.turn} turns`);
-          game.enemyAttack();
+          let isPlayerHit = game.checkCoordinatesBeforeAttack();
+          if (isPlayerHit) {
+            let cell = document.getElementById(
+              `cell${isPlayerHit.coordinateX}${isPlayerHit.coordinateY}`,
+            );
+            console.log(`player hit and cell is ${cell}`);
+            cell.style.backgroundColor = "blue";
+          }
         });
         enemyWaters.appendChild(cell);
       }
