@@ -29,7 +29,7 @@ export class Gameboard {
       value != null && // equality operator checks `undefined` and `null`
       typeof value === "object"
     ) {
-      this.gameboard[coordinateX][coordinateY].hit();
+      console.log(`Hits: ${this.gameboard[coordinateX][coordinateY].hit()}`);
       return true;
     } else {
       this.missedShotsLogs.push({

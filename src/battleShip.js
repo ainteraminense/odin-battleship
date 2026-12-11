@@ -99,12 +99,12 @@ export class BattleShip {
             coordinates.coordinateY === coordinateY,
         ).length > 0;
       if (!coordinatesUsed) {
-        this.enemyAttack(coordinateX, coordinateY);
+        return this.enemyAttack(coordinateX, coordinateY);
       } else {
         this.checkCoordinatesBeforeAttack();
       }
     } else {
-      this.enemyAttack(coordinateX, coordinateY);
+      return this.enemyAttack(coordinateX, coordinateY);
     }
   }
 

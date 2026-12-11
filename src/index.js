@@ -26,7 +26,11 @@ function createGrid(playerUI, humanPlayer) {
       } else {
         let cellData = game.enemyBoard.gameboard[i][j];
         cell.addEventListener("click", () => {
-          console.log(cellData);
+          let isEnemyHit = game.enemyBoard.receiveAttack(i, j);
+          if (isEnemyHit) {
+            console.log(`enemy hit and cell is ${cellData}`);
+            cell.style.backgroundColor = "blue";
+          }
           game.takeTurn();
           console.log(`The game is taking turns. Now is ${game.turn} turns`);
           let isPlayerHit = game.checkCoordinatesBeforeAttack();
